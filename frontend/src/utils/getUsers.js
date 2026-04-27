@@ -1,20 +1,21 @@
-
-export const getUsers = async () =>{
-    try{
-        const res = await fetch("http://172.22.40.53:5000/api/users",{
+export const getUsers = async () => {
+    try {
+        const response = await fetch('https://69ef194d112e1b968e23fe40.mockapi.io/api/users', {
             method: "GET",
             headers: {
-                "Content-type": "application/json",
+                "Content-Type":"application/json",
             },
         });
-        
-    if(!res.ok){
-        throw new Error("Failed to fetch orders");
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch orders");
+        }
+
+        const data = await response.json();
+        return data;
+
+    } catch (error) {
+        console.error("Error fetching order:", error);
+        return [];
     }
-    const data = await res.json();
-    return data;
-    }catch(error){
-        console.error("Error fetching orders:",error);
-        return[];
-    }
-}
+};
